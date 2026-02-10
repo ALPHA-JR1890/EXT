@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 350px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .popup-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        h2 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+        }
+        
+        .status {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .status-label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .status-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="popup-container">
+        <h2>🔐 Manager</h2>
+        <div class="status">
+            <div class="status-label">Extension Status</div>
+            <div class="status-value" id="statusValue">✓ Active</div>
+        </div>
+        <button id="manageBtn">📊 Open Full Manager</button>
+        <button id="quickDisable">⏸️ Quick Disable (30min)</button>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

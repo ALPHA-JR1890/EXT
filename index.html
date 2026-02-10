@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContentKeeper Extension Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Extension Manager</h1>
+            <p>ContentKeeper Authenticator G3 Controller</p>
+        </div>
+
+        <div class="status-card">
+            <div class="status-header">Extension Status</div>
+            <div class="status-display">
+                <div class="status-indicator" id="statusIndicator"></div>
+                <div class="status-text" id="statusText">Checking...</div>
+            </div>
+            <div class="status-detail" id="statusDetail"></div>
+        </div>
+
+        <div class="timer-section">
+            <h2>Disable Duration</h2>
+            <div class="time-options">
+                <button class="time-option active" data-minutes="30" data-label="30 Minutes">
+                    <span class="time-label">30 Min</span>
+                    <span class="time-seconds">(1800s)</span>
+                </button>
+                <button class="time-option" data-minutes="60" data-label="1 Hour">
+                    <span class="time-label">1 Hour</span>
+                    <span class="time-seconds">(3600s)</span>
+                </button>
+                <button class="time-option" data-minutes="240" data-label="4 Hours">
+                    <span class="time-label">4 Hours</span>
+                    <span class="time-seconds">(14400s)</span>
+                </button>
+                <button class="time-option" data-minutes="1440" data-label="24 Hours">
+                    <span class="time-label">24 Hours</span>
+                    <span class="time-seconds">(86400s)</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <button class="btn btn-disable" id="disableBtn">
+                <span class="btn-icon">⏸️</span>
+                <span class="btn-text">Disable Extension</span>
+            </button>
+            <button class="btn btn-enable" id="enableBtn" style="display: none;">
+                <span class="btn-icon">▶️</span>
+                <span class="btn-text">Enable Extension Now</span>
+            </button>
+            <button class="btn btn-secondary" id="forceBtn">
+                <span class="btn-icon">⚡</span>
+                <span class="btn-text">Force Disable (via Background)</span>
+            </button>
+        </div>
+
+        <div class="countdown-section" id="countdownSection" style="display: none;">
+            <h3>Time Remaining</h3>
+            <div class="countdown-timer" id="countdownTimer">--:--:--</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h3>📋 How It Works</h3>
+                <ol>
+                    <li>Select the duration you want to disable the extension</li>
+                    <li>Click "Disable Extension" button</li>
+                    <li>The extension will be blocked from running</li>
+                    <li>A countdown timer will show remaining time</li>
+                    <li>Extension automatically re-enables when time expires</li>
+                </ol>
+            </div>
+
+            <div class="info-card warning">
+                <h3>⚠️ Important Notes</h3>
+                <ul>
+                    <li>This system uses localStorage to track disabled state</li>
+                    <li>Clearing browser data may reset the timer</li>
+                    <li>Keep this page open for real-time countdown</li>
+                    <li>You can enable early by clicking "Enable Extension Now"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="notification" id="notification"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
